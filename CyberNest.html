@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CyberNest</title>
+<meta name="claude:search" content="Multi-page website for CyberNest, a small cybersecurity services business. Pages: home, services with pricing, portfolio with filters and four demonstration project pages, about, free resources with an interactive security checklist score and FAQ, and a contact form that opens an email. Clean consultancy look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{--bg:#ffffff;--surface:#fff;--ink:#14213d;--muted:#5d6878;--line:#e3e7ed;--teal:#2a5d6e;--amber:#c19a4e;--hi:#a83232;--med:#a15c00;--lo:#2e6b3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b29;--surface:#16283a;--ink:#e8eff5;--muted:#9fb2c4;--line:#2a4056;--teal:#5fc0c9;--hi:#ff8a80;--med:#ffb74d;--lo:#81c995;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b29;--surface:#16283a;--ink:#e8eff5;--muted:#9fb2c4;--line:#2a4056;--teal:#5fc0c9;--hi:#ff8a80;--med:#ffb74d;--lo:#81c995;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none}.logo b{color:var(--amber)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:6px;display:block}
+nav ul a:hover{color:var(--ink)}nav ul a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--amber)}
+main{padding:44px 0 56px;min-height:60vh}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+h2{font-size:clamp(26px,4vw,36px);margin:40px 0 12px}h3{font-size:22px;margin-bottom:6px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font:500 16px "IBM Plex Sans",sans-serif;padding:12px 20px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.alt:hover{border-color:var(--amber)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.05)}
+.card p{color:var(--muted);margin:6px 0 0}
+a.card{text-decoration:none;display:block}a.card:hover{border-color:var(--teal)}
+.tag{display:inline-block;border:1px solid var(--teal);color:var(--teal);border-radius:99px;padding:1px 11px;font-size:14px;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;overflow-x:auto}
+.report table,.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.report td,.tbl td,.tbl th{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.sev{font-weight:500;white-space:nowrap}.High{color:var(--hi)}.Medium{color:var(--med)}.Low{color:var(--lo)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+dt{font:700 19px "Bricolage Grotesque",sans-serif;margin-top:18px}dd{margin:2px 0 0;color:var(--muted);max-width:68ch}
+label{display:block;font-weight:500;margin:14px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;flex:none}
+.meter{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:500;cursor:pointer}details p{color:var(--muted);margin:8px 0 0}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:36px}
+.note{font-size:15px;color:var(--muted);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:15px}
+@media (max-width:800px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#home">Cyber<b>Nest</b></a>
+<ul id="menu"></ul></nav></div></header>
+<main class="wrap" id="view" tabindex="-1"></main>
+<footer><div class="wrap">© CyberNest. Demonstration projects use lab systems and sample data only.</div></footer>
+<script>
+var EMAIL="your-email@example.com";
+var P=[
+{id:"website-assessment",cat:"Web",t:"Website vulnerability assessment",s:"Scan a test site and rank every finding by risk.",c:"Many small business websites run outdated software and miss basic protections.",d:"Scanned a test website we own for missing security headers, outdated plugins, weak login protection and exposed files, then ranked each finding High, Medium or Low.",o:"A plain-language report with findings, risk levels and step-by-step fixes.",k:"Most serious problems are simple to fix once someone points them out."},
+{id:"network-review",cat:"Network",t:"Small office network review",s:"Find weak Wi-Fi, default passwords and open ports.",c:"Small offices often keep default router passwords, shared Wi-Fi and unpatched devices.",d:"Built a lab network and reviewed it for weak Wi-Fi settings, default credentials, open ports and missing updates.",o:"A one-page checklist and action plan: guest Wi-Fi, strong passwords, automatic updates and firewall rules.",k:"A few basic changes can sharply reduce risk."},
+{id:"phishing-training",cat:"People",t:"Phishing awareness training",s:"A 45-minute session that teaches teams to spot scams.",c:"Most attacks start with an email that tricks someone into clicking.",d:"Designed a 45-minute session on suspicious emails, links and attachments, with realistic examples and a short quiz.",o:"A slide deck, a quiz and a one-page “Spot the Phish” cheat sheet.",k:"Short, practical training works better than long technical lectures."},
+{id:"cloud-hardening",cat:"Cloud",t:"Cloud account hardening",s:"Lock down Google Workspace or Microsoft 365.",c:"Stolen passwords are one of the most common ways attackers get into email and cloud accounts.",d:"Wrote a step-by-step guide covering multi-factor authentication, password policy, sign-in alerts and sharing controls.",o:"A two-page checklist any small business can finish in under an hour.",k:"Multi-factor authentication is the most effective single step for most businesses."}];
+var S=[["Security assessment","We review websites, systems and networks, then give you a prioritized list of fixes."],["Network and cloud security","We secure firewalls, Wi-Fi, email and cloud accounts against unauthorized access."],["Security awareness training","We train your team to spot phishing, use strong passwords and handle data safely."],["Incident response and recovery","If something goes wrong, we help you contain it, recover and prevent a repeat."]];
+var CHK=["Multi-factor authentication is on for email and cloud accounts","Every staff member uses a different, strong password (ideally a password manager)","Devices and software install updates automatically","Your router has a changed default password and a separate guest Wi-Fi","Important files are backed up and you have tested a restore","Staff know how to report a suspicious email","Former staff accounts are removed quickly","Laptops and phones use a screen lock and disk encryption"];
+var FAQ=[["Is my information kept confidential?","Yes. We keep everything we learn about your systems private and can sign an NDA on request."],["Do I need to be technical?","No. We explain everything in plain language."],["Do you test systems without permission?","Never. We only work on systems you own or have given us written permission to test."],["What happens after an assessment?","You receive a report with clear next steps, and we can help you fix the issues."]];
+var PAGES=[["home","Home"],["services","Services"],["portfolio","Portfolio"],["about","About"],["resources","Resources"],["contact","Contact"]];
+function pc(p){return '<a class="card" href="#'+p.id+'"><span class="tag">'+p.cat+'</span><h3>'+p.t+'</h3><p>'+p.s+'</p></a>'}
+function cta(){return '<h2>Ready to talk?</h2><a class="btn" href="#contact">Get a free consultation</a>'}
+var R={
+home:function(){return '<div class="split"><div><h1>Security work you can read and act on</h1><p class="lead">CyberNest helps small businesses find weak points, stop attacks and protect their data.</p><div class="row"><a class="btn" href="#contact">Free consultation</a><a class="btn alt" href="#resources">Check your security</a></div></div><div class="report"><h3>Sample findings report</h3><small>Demonstration website we own</small><table><tr><td class="sev High">High</td><td>Admin login allows unlimited guesses</td></tr><tr><td class="sev Medium">Medium</td><td>Security headers missing</td></tr><tr><td class="sev Medium">Medium</td><td>Plugin is two versions behind</td></tr><tr><td class="sev Low">Low</td><td>Server shows its software version</td></tr></table></div></div><h2>What we do</h2><div class="grid">'+S.map(function(x){return '<a class="card" href="#services"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></a>'}).join('')+'</div><h2>Recent demonstration work</h2><div class="grid">'+P.slice(0,2).map(pc).join('')+'</div>'},
+services:function(){return '<h1>Services</h1><p class="lead">Practical security for small and growing organizations.</p><div class="grid">'+S.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div><h2>Packages</h2><div class="report"><table class="tbl"><tr><th></th><th>Starter</th><th>Business</th><th>Enterprise</th></tr><tr><td>Best for</td><td>Individuals, tiny teams</td><td>Small businesses</td><td>Larger organizations</td></tr><tr><td>Assessment</td><td>Basic scan</td><td>Full assessment</td><td>Full plus testing</td></tr><tr><td>Staff training</td><td>None</td><td>1 session</td><td>Ongoing</td></tr><tr><td>Price</td><td>Contact us</td><td>Contact us</td><td>Contact us</td></tr></table></div>'+cta()},
+portfolio:function(){return '<h1>Portfolio</h1><p class="lead">Demonstration projects built in our own test environments. Real client work is never shared without written permission.</p><div class="chips" id="chips">'+["All","Web","Network","People","Cloud"].map(function(c,i){return '<button class="chip" aria-pressed="'+(i==0)+'">'+c+'</button>'}).join('')+'</div><div class="grid" id="pg">'+P.map(pc).join('')+'</div>'},
+about:function(){return '<h1>About CyberNest</h1><p class="lead">Strong cybersecurity shouldn’t be only for big corporations. Small businesses are targeted every day, and many don’t know where to start. We make security simple, practical and affordable.</p><h2>Our values</h2><div class="grid"><div class="card"><h3>Integrity</h3><p>We keep your information confidential.</p></div><div class="card"><h3>Clarity</h3><p>We explain risks and fixes so you can decide with confidence.</p></div><div class="card"><h3>Vigilance</h3><p>We stay current with new threats.</p></div></div><h2>How we work</h2><div class="grid"><div class="card"><h3>1. Consult</h3><p>We learn about your business and risks.</p></div><div class="card"><h3>2. Assess</h3><p>We test and review your systems.</p></div><div class="card"><h3>3. Report</h3><p>You get a prioritized action plan.</p></div><div class="card"><h3>4. Protect</h3><p>We help you fix issues and stay safe.</p></div></div><h2>The team</h2><div class="card"><h3>Your name, Founder</h3><p>Add one sentence about your background and any certifications you hold.</p></div>'+cta()},
+resources:function(){return '<h1>Free resources</h1><p class="lead">Tick everything that is true for your business to see a quick security score.</p><div class="card" id="quiz">'+CHK.map(function(x,i){return '<label class="chk"><input type="checkbox" data-i="'+i+'"><span>'+x+'</span></label>'}).join('')+'<div class="meter"><i id="bar"></i></div><p id="score" aria-live="polite"><b>0 of '+CHK.length+'</b>. Start ticking.</p></div><h2>Common questions</h2>'+FAQ.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')},
+contact:function(){return '<h1>Contact</h1><p class="lead">Tell us what you run and what worries you. Please don’t include passwords or sensitive data.</p><form id="f" class="card" style="max-width:640px"><label for="n">Name</label><input id="n" required><label for="e">Your email</label><input id="e" type="email" required><label for="c">Company</label><input id="c"><label for="s">Service needed</label><select id="s">'+S.map(function(x){return '<option>'+x[0]+'</option>'}).join('')+'<option>Not sure yet</option></select><label for="m">Message</label><textarea id="m" rows="5" required></textarea><p><button class="btn" type="submit">Send by email</button></p><p class="note">This opens your email app with the message ready to send.</p></form>'}
+};
+function proj(p){var i=P.indexOf(p),a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];return '<a href="#portfolio">Back to portfolio</a><h1 style="margin-top:14px">'+p.t+'</h1><span class="tag">Demonstration project</span><dl><dt>The challenge</dt><dd>'+p.c+'</dd><dt>What we did</dt><dd>'+p.d+'</dd><dt>Deliverable</dt><dd>'+p.o+'</dd><dt>Takeaway</dt><dd>'+p.k+'</dd></dl><div class="pn"><a class="btn alt" href="#'+a.id+'">Previous: '+a.t+'</a><a class="btn alt" href="#'+b.id+'">Next: '+b.t+'</a></div>'+cta()}
+function route(){var h=(location.hash||"#home").slice(1),p=P.filter(function(x){return x.id==h})[0],pg=p?"portfolio":(R[h]?h:"home");
+document.getElementById("view").innerHTML=p?proj(p):R[pg]();
+document.getElementById("menu").innerHTML=PAGES.map(function(x){return '<li><a href="#'+x[0]+'"'+(x[0]==pg?' aria-current="page"':'')+'>'+x[1]+'</a></li>'}).join('');
+document.title=(p?p.t:PAGES.filter(function(x){return x[0]==pg})[0][1])+" | CyberNest";window.scrollTo(0,0);wire(pg)}
+function wire(pg){
+if(pg=="portfolio"){var ch=document.getElementById("chips");ch.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;[].forEach.call(ch.children,function(x){x.setAttribute("aria-pressed",x==b)});var c=b.textContent;document.getElementById("pg").innerHTML=P.filter(function(p){return c=="All"||p.cat==c}).map(pc).join("")}}
+if(pg=="resources"){var q=document.getElementById("quiz");q.onchange=function(){var n=q.querySelectorAll("input:checked").length,t=CHK.length;document.getElementById("bar").style.width=(n/t*100)+"%";document.getElementById("score").innerHTML="<b>"+n+" of "+t+"</b>. "+(n<=3?"Several basics are missing. Start with multi-factor authentication and backups.":n<=6?"A decent start. Close the remaining gaps next.":"Strong basics. A professional assessment can find what’s left.")}}
+if(pg=="contact"){document.getElementById("f").onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value};var body="Name: "+g("n")+"\nEmail: "+g("e")+"\nCompany: "+g("c")+"\nService: "+g("s")+"\n\n"+g("m");location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("CyberNest inquiry from "+g("n"))+"&body="+encodeURIComponent(body)}}}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
